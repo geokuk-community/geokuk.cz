@@ -97,6 +97,23 @@ Jak převzít data a nastavení, popisuje stránka
 <a href="https://github.com/geokuk-community/geokuk/wiki/P%C5%99echod-ze-star%C5%A1%C3%AD-verze">Přechod ze starší verze</a>.
 <p>Martin Veverka
 `],
+  [8, `<h1>==8==</h1>
+<h2>Vyšel GeoKuk 6.5.0 – co je nového oproti verzi 5</h2>
+<p>K 15. výročí GeoKuku vyšla stabilní verze 6.5.0. Oproti verzi 5 přináší hlavně:
+<ul>
+<li>offline mapy bez internetu, které stáhnete přímo z programu i s turistickými trasami, vrstevnicemi a stínováním terénu,</li>
+<li>keše přímo z databází GeoGetu, GSAKu a OpenSAKu; když je program za běhu změní, GeoKuk je načte znovu,</li>
+<li>plánovač challenge 360° a matice D/T,</li>
+<li>turistické známky a jejich prodejní místa na mapě,</li>
+<li>pro Windows i macOS balík s Javou, nic dalšího se neinstaluje, a automatické aktualizace.</li>
+</ul>
+<p>Nastavení verze 5 se při prvním spuštění převezme samo, verze 6 se instaluje
+do vlastní složky a starou verzi nepřepíše.
+<p>Celý přehled najdete na adrese <b>geokuk.cz/co-je-noveho-6.html</b>,
+novou verzi stáhnete na <b>geokuk.cz</b>. Odkazy v tomto okně nejsou
+klikací, adresu označte myší, zkopírujte (Ctrl+C) a vložte do prohlížeče.
+<p>Martin Veverka
+`],
 ];
 
 // Stejné chování jako PHP: chybějící nebo nečíselné msgnad = 0 (všechny zprávy).

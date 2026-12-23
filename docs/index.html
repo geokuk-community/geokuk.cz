@@ -88,7 +88,7 @@ section h2 { font-size: 1.5rem; margin: 0 0 20px; letter-spacing: -.01em; }
 .karta p { margin: 0; color: var(--muted); font-size: .95rem; }
 .karta .zdroj { font-size: .9rem; color: var(--muted); }
 
-.stazeni { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.stazeni { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .stazeni .karta p { margin-bottom: 14px; }
 .stazeni code { font-size: .9em; background: var(--bg); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
 ul.odkazy { margin: 0; padding-left: 20px; }
@@ -177,8 +177,14 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--m
         <a class="tlacitko hlavni" href="https://github.com/geokuk-community/geokuk/releases/latest/download/GeoKuk-windows.zip">GeoKuk-windows.zip</a>
       </div>
       <div class="karta">
-        <h3>Linux a macOS</h3>
-        <p>Potřebujete Javu 8 nebo novější. Stáhněte <code>geokuk.jar</code> do vlastní složky
+        <h3>macOS</h3>
+        <p>Balík obsahuje i Javu, pro Macy s Apple Silicon i s procesorem Intel (macOS 11 a novější).
+          Nové verze se instalují samy.</p>
+        <a class="tlacitko hlavni" href="https://github.com/geokuk-community/geokuk/releases/latest/download/GeoKuk-macos.dmg">GeoKuk-macos.dmg</a>
+      </div>
+      <div class="karta">
+        <h3>Linux a další</h3>
+        <p>Potřebujete Javu 21 nebo novější. Stáhněte <code>geokuk.jar</code> do vlastní složky
           a spusťte <code>java -jar geokuk.jar</code>.</p>
         <a class="tlacitko" href="https://github.com/geokuk-community/geokuk/releases/latest/download/geokuk.jar">geokuk.jar</a>
       </div>
@@ -194,7 +200,8 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--m
     <p>Verze 6 se instaluje do vlastní složky a starou verzi nepřepíše. Nastavení převezme
       při prvním spuštění; jak přenést keše, výlety, cesty a ikony, popisuje stránka
       <a href="https://github.com/geokuk-community/geokuk/wiki/P%C5%99echod-ze-star%C5%A1%C3%AD-verze">Přechod ze starší verze</a>.
-      Co je ve verzích nového, je v <a href="https://github.com/geokuk-community/geokuk/blob/main/CHANGELOG.md">přehledu změn</a>.</p>
+      Co přináší verze 6 proti verzi 5, shrnuje stránka <a href="co-je-noveho-6.html">Co je ve verzi 6 nového</a>,
+      podrobnosti jednotlivých verzí jsou v <a href="https://github.com/geokuk-community/geokuk/blob/main/CHANGELOG.md">přehledu změn</a>.</p>
   </section>
 
   <section id="pomoc">

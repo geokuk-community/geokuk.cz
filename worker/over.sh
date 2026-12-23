@@ -21,15 +21,16 @@ zkus() { # popis, msgnad, očekávané zprávy (čísla oddělená mezerou, nebo
   fi
 }
 
-zkus "nová instalace (msgnad=0)" 0 "1 2 3 4 6 7"
-zkus "přečtená zpráva 4"        4 "6 7"
-zkus "přečtená zpráva 6"        6 "7"
-zkus "vše přečteno (msgnad=7)"  7 ""
+zkus "nová instalace (msgnad=0)" 0 "1 2 3 4 6 7 8"
+zkus "přečtená zpráva 4"        4 "6 7 8"
+zkus "přečtená zpráva 6"        6 "7 8"
+zkus "přečtená zpráva 7"        7 "8"
+zkus "vše přečteno (msgnad=8)"  8 ""
 
 # Staré verze nenásledují přesměrování z http na https.
 case "$ZAKLAD" in
   http://*)
-    KOD=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$ZAKLAD/version.php?msgnad=7")
+    KOD=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$ZAKLAD/version.php?msgnad=8")
     if [ "$KOD" = 200 ]; then echo "OK     http bez přesměrování"; else echo "CHYBA  http vrací $KOD (přesměrování?)"; CHYB=1; fi
     ;;
 esac
