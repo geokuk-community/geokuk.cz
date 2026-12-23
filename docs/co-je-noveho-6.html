@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co je ve verzi 6 nového oproti verzi 5 – GeoKuk</title>
+<meta name="description" content="Přehled novinek GeoKuku 6 pro uživatele verze 5: přechod, offline mapy, plánovač challenge, zdroje keší z GeoGetu, GSAKu a OpenSAKu, turistické známky.">
+<link rel="icon" href="img/ikona.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="canonical" href="https://geokuk.cz/co-je-noveho-6.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GeoKuk">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://geokuk.cz/co-je-noveho-6.html">
+<meta property="og:title" content="Co je ve verzi 6 nového oproti verzi 5">
+<meta property="og:description" content="Přehled novinek GeoKuku 6 pro uživatele verze 5.">
+<meta property="og:image" content="https://geokuk.cz/img/mapa.png">
+<style>
+:root {
+  --bg: #f7f8f6; --panel: #ffffff; --text: #1e2124; --muted: #5b636b; --line: #dde2dc;
+  --green: #239c2b; --green-dark: #1a7a21;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1e2124; --panel: #272b2f; --text: #e9ecea; --muted: #a6aeb5; --line: #3a3f44;
+    --green: #4cd13a; --green-dark: #3db52d;
+  }
+  .logo-svetle { display: none; }
+  .logo-tmave { display: inline; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--green); }
+a:hover { color: var(--green-dark); }
+.obal { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+header { padding: 28px 0 8px; }
+header .obal { display: flex; align-items: center; gap: 14px; }
+header img { width: 44px; height: 44px; }
+header .nazev { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; color: var(--text); text-decoration: none; }
+header nav { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; }
+header nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+header nav a:hover { color: var(--text); }
+.logo-tmave { display: none; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.2; margin: 32px 0 16px; letter-spacing: -.02em; }
+h2 { font-size: 1.35rem; margin: 36px 0 10px; padding-top: 24px; border-top: 1px solid var(--line); letter-spacing: -.01em; }
+li { margin: 6px 0; }
+code { font-size: .9em; background: var(--panel); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
+.stahnout { margin: 24px 0; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.stahnout p { margin: 0 0 12px; }
+.tlacitko { display: inline-block; padding: 9px 18px; border-radius: 8px; text-decoration: none; font-weight: 600;
+  background: var(--green); color: #fff; }
+.tlacitko:hover { background: var(--green-dark); color: #fff; }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
+@media (max-width: 820px) { header nav { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="obal">
+    <img class="logo-svetle" src="img/logo-zelene.svg" alt="">
+    <img class="logo-tmave" src="img/logo-bile.svg" alt="">
+    <a class="nazev" href="./">GeoKuk</a>
+    <nav>
+      <a href="./#stazeni">Stažení</a>
+      <a href="https://github.com/geokuk-community/geokuk/wiki">Nápověda</a>
+      <a href="https://github.com/geokuk-community/geokuk">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="obal">
+<h1>Co je ve verzi 6 nového oproti verzi 5</h1>
+<p>GeoKuk 6 navazuje na řadu 5.1 a přináší offline mapy přímo v programu, plánovač challenge, přehlednější práci se zdroji keší a hlavně spoustu oprav. Tady je přehled toho podstatného pro ty, kdo přecházejí z verze 5; úplný seznam změn je v <a href="https://github.com/geokuk-community/geokuk/blob/main/CHANGELOG.md">CHANGELOGu</a>.</p>
+
+<h2>Přechod z verze 5</h2>
+<ul>
+  <li><strong>Nastavení se převezme samo.</strong> Při prvním spuštění GeoKuk 6 převezme nastavení verze 5: vzhled, okno, filtry, nick, domácí souřadnice, složky GeoGetu a GSAKu a výlety (<code>lovim.ggt</code>, <code>tedne.ggt</code> se zkopírují do <code>data\vylety</code>). Složka GeoGetu nebo GSAKu, která neexistuje nebo je prázdná, se nepřevezme; GeoKuk pak datovou složku hledá sám.</li>
+  <li><strong>Co si zkopírujete sami:</strong> keše z GPX ze staré složky <code>geokuk</code> (nebo jejich složku nastavíte v Soubor &gt; Umístění souborů), cesty, vlastní ikony a uložené dlaždice map. Postup je na stránce <a href="https://github.com/geokuk-community/geokuk/wiki/P%C5%99echod-ze-star%C5%A1%C3%AD-verze">Přechod ze starší verze</a>. Data verze 5 zůstanou na místě beze změny.</li>
+  <li><strong>Když převod selže,</strong> program na to upozorní a začne s výchozím nastavením, ne s napůl převzatým.</li>
+  <li><strong>Filtry Hodnocení a BestOf na liště nejsou.</strong> Česká hodnocení se od roku 2013 nevyplňují a filtr by skryl všechny novější keše. Hodnoty u starších keší zůstávají v detailu keše, filtr podle favoritů zůstává.</li>
+</ul>
+
+<h2>Instalace a Java</h2>
+<ul>
+  <li><strong>GeoKuk se neinstaluje.</strong> Rozbalí se do složky a všechno, co si ukládá (nastavení, mapy, výlety, cesty), je ve složce <code>data</code> vedle programu. Složku jde přesunout nebo zkopírovat i s daty.</li>
+  <li><strong>Windows:</strong> <code>GeoKuk-windows.zip</code> má Javu přibalenou, nic dalšího instalovat nemusíte.</li>
+  <li><strong>macOS:</strong> <code>GeoKuk-macos.dmg</code> s přibalenou Javou, jeden balík pro Macy s Apple Silicon i s procesorem Intel (macOS 11 a novější).</li>
+  <li><strong>Linux a další:</strong> <code>geokuk.jar</code> běží na Javě 21 a novější (<code>java -jar geokuk.jar</code>).</li>
+  <li><strong>Nová instalace se nastaví sama:</strong> najde datovou složku GeoGetu, GSAKu a OpenSAKu a zapne v ní databázi, se kterou jste naposledy pracovali; Průvodce nastavením map pomůže vybrat a stáhnout mapy.</li>
+  <li><strong>Aktualizace</strong> program nabízí sám. Stáhne ji a nainstaluje po restartu; když do složky programu nesmí zapisovat, otevře stránku ke stažení. Testovací verze (beta) zapnete v Nápověda &gt; Nabízet testovací verze (beta).</li>
+  <li>Program není podepsaný u Microsoftu ani u Applu, Windows i macOS se proto při prvním spuštění zeptají, zda ho spustit; postup je v <a href="https://github.com/geokuk-community/geokuk#readme">README</a>. Aktualizace stažené z programu ověřuje podpisem klíčem, který program zná.</li>
+</ul>
+
+<h2>Offline mapy</h2>
+<ul>
+  <li><strong>Mapy v počítači, bez internetu.</strong> Podklad Mapy &gt; Offline mapa (klávesa V) kreslí vektorové mapy ve formátu mapsforge.</li>
+  <li><strong>Správce offline map</strong> (Mapy &gt; Správce offline map…, nebo blok Mapy ve stavovém řádku) stáhne mapy zemí a regionů Evropy, Kanárských ostrovů a Egypta a k nim turistické a cyklotrasy, vrstevnice a stínování terénu. Ukáže odhad času, hlídá volné místo na disku, přerušené stahování naváže a novější verzi mapy stáhne tlačítkem Aktualizovat.</li>
+  <li><strong>Průvodce nastavením map</strong> (Soubor &gt; Průvodce nastavením map) vybere podklad a vrstvy, stáhne, co chybí, a přepne mapu. Při první instalaci se otevře sám.</li>
+  <li><strong>Vlastní vzhled mapy, téma GeoKuk:</strong> státní hranice, louky a pole, silnice odlišené podle třídy, turistické trasy v barvách značení, stínování terénu, symboly bodů se nepřekrývají. Varianta <strong>GeoKuk – detail</strong> ukazuje ve větších měřítkách další body pro orientaci (posedy, krmelce, ohniště, bunkry a další). Původní téma je v nabídce jako Mapsforge (původní), přidat jde i vlastní téma.</li>
+  <li><strong>Témata do mobilu:</strong> ke každému vydání patří <code>GeoKuk-tema.zip</code> (k mapám stahovaným GeoKukem) a <code>GeoKuk-tema-PAWS.zip</code> (k mapám s turistickými a cyklotrasami, například z osm.paws.cz) pro aplikace s mapami mapsforge, například c:geo nebo aDrake.</li>
+  <li>Když pro zobrazené místo chybí offline mapa, program nabídne její stažení. Vlastní soubory <code>.map</code> stačí zkopírovat do složky <code>data\offline-mapy</code>, i za běhu.</li>
+</ul>
+
+<h2>Plánovač challenge</h2>
+<ul>
+  <li>Pomáhá doplnit chybějící část challenge <strong>360°</strong> a <strong>matice D/T</strong>. Zapíná se v Kešoidy &gt; Plánovač challenge &gt; Zapnout plánovač, ovládá lištou vlevo nahoře na mapě.</li>
+  <li><strong>360°:</strong> prstenec sektorů kolem středu, vybraný sektor, kandidáti se štítky; keš blízko hranice sektoru má u čísla znak ≈.</li>
+  <li><strong>Matice D/T:</strong> klikací matice obtížnost × terén; každé políčko jde nastavit na vícenásobné splnění (1 až 9).</li>
+  <li>Chybějící sektory a políčka procházíte šipkami na liště nebo Shift+← a Shift+→, jen kandidáty ukáže F4, Ctrl+Shift+šipka skočí na nejbližšího kandidáta ve směru šipky. Klik na keš ukáže její sektor nebo políčko.</li>
+  <li>Šablony: 360° od domova, GC4PCQB (360 degrees of the Czech Republic), GC56R49 (360 Degrees of Prague) a Matice D/T; vlastní challenge jde vytvořit jako kopii.</li>
+</ul>
+
+<h2>Zdroje keší</h2>
+<ul>
+  <li>Keše se čtou z GPX (i zip a fotky s GPS) a přímo z databází <strong>GeoGetu, GSAKu a OpenSAKu</strong>, jen pro čtení. Všechny zdroje jsou v Soubor &gt; Umístění souborů na jedné záložce.</li>
+  <li>Ve stavovém řádku a v Soubor &gt; Přehled zdrojů vidíte, co se načetlo, a jednotlivé soubory a databáze zapnete nebo vypnete. Typy zdrojů přepínají klávesy Ctrl+1 (GPX) až Ctrl+4 (OpenSAK).</li>
+  <li>Soubor, který nejde přečíst (vadný GPX, poškozená databáze), má v Přehledu zdrojů červený stav Chyba čtení a klik ukáže důvod; co se z něj přečíst dalo, zůstane načtené. U každého typu zdroje je vidět složka, ze které se načítá, klik na ni složku otevře.</li>
+  <li>Volba <strong>Nové databáze načíst až po vybrání</strong> se hodí, když máte databází hodně.</li>
+  <li>Keš, která je ve více zdrojích, se ukáže jednou, z nejnovějších dat; jako nalezená, když ji jako nalezenou má kterýkoli zdroj.</li>
+  <li>Databáze, do které GeoGet, GSAK nebo OpenSAK právě zapisuje, se načte, až je volná. Když ji ten program za běhu GeoKuku změní, načte se sama znovu.</li>
+</ul>
+
+<h2>Turistické známky</h2>
+<ul>
+  <li>Export sbírky z turisticke-znamky.cz (CSV nebo TXT) ve složce s kešemi zobrazí na mapě všechny známky s vyznačením koupených a navštívených. Známky, které už máte, jsou Nalezené, takže je výchozí filtr skryje.</li>
+  <li>Prodejní místa na mapě s webem a souhrnem prodávaných známek; na začátku jsou zhasnutá, zapnou se přepínačem na liště nebo ve filtru.</li>
+  <li>Detail ukazuje oddíl <strong>Souvisí</strong>: u prodejního místa prodávané známky, u známky místa, kde se prodává; kliknutím se mapa přesune na související kešoid. Pravé tlačítko nabídne Přejít na, najetí myší zakroužkuje související místa.</li>
+</ul>
+
+<h2>Výlety, cesty a hledání</h2>
+<ul>
+  <li><strong>Pojmenované výlety:</strong> výletů může být víc, přepínají se ve stavovém řádku.</li>
+  <li><strong>Cesty po cestách a pěšinách</strong> z offline mapy (pěší trasa bez internetu), panel cesty s délkou a počtem bodů a keší.</li>
+  <li><strong>Najdi keš</strong> najde kešoid i podle odkazu (coord.info, geocaching.com, Opencaching, Waymarking) nebo kódu; volba Přejít na kešoid ze schránky vystředí mapu na kešoid, jehož kód zkopírujete.</li>
+  <li>Pravé tlačítko na mapě otevře místo v dalších mapách v prohlížeči a ve StreetView.</li>
+</ul>
+
+<h2>Kruhy a zobrazení</h2>
+<ul>
+  <li><strong>Kruhy v metrech</strong> (Alt+F8) s pevným poloměrem, výchozí 100 m; <strong>zvýrazňovací kruhy</strong> (F8) v pixelech nebo v metrech; <strong>Obsazenost 161 m</strong> (F9) jako jedna plocha s posuvníky.</li>
+  <li>Když zapnuté kruhy nejsou vidět, stavový řádek řekne proč a co udělat.</li>
+  <li><strong>Zvýraznění</strong> (Kešoidy &gt; Zvýraznění) dá pod ikonu keší s vybraným terénem nebo obtížností barevný čtverec.</li>
+  <li><strong>F5</strong> schová a ukáže všechny kešoidy včetně kruhů a popisků. Po zkratkách se na chvíli ukáže krátká zpráva, co se zapnulo.</li>
+  <li>Na oddálené mapě se keše kreslí jako barevné tečky podle typu, zvětšit jde ikony keší i písmo mapy (Soubor &gt; Zobrazení programu).</li>
+</ul>
+
+<h2>Mapové podklady</h2>
+<ul>
+  <li>Kromě offline map jsou v menu Mapy online podklady, mezi nimi ortofoto a Základní topografická mapa ČÚZK, ortofoto Slovenska (ZBGIS), Freemap Slovakia, OpenStreetMap a topografické mapy Německa, Rakouska a Švýcarska.</li>
+  <li>Přes jakoukoli mapu jde zapnout Turistické a cyklotrasy a v ČR i Stínovaný reliéf ČÚZK, i v tisku a rendru.</li>
+  <li><strong>Uživatelské mapy:</strong> vlastní mapový podklad je jeden textový soubor <code>.mapa</code> ve složce <code>data\mapy</code>; ukázky jsou ve složce <code>data\mapy-priklady</code>.</li>
+</ul>
+
+<h2>Stabilita a data</h2>
+<p>Velkou část verze 6 tvoří opravy a ochrana dat:</p>
+<ul>
+  <li>Nastavení, cesty a výlety se zapisují celé, nebo vůbec; poškozená cache dlaždic program nezablokuje.</li>
+  <li>Soubor s kešemi, který se právě kopíruje, se načte, až je hotový; zip se staršími názvy souborů a soubory v UTF-16 se načtou správně. Načítají se i databáze OpenSAKu se schématem do verze 28.</li>
+  <li>Mapy se načítají od středu, dokud se dlaždice načítá, ukáže se její náhled; paměťová cache se přizpůsobí paměti programu.</li>
+  <li>Hlášení chyb je srozumitelné: Přehled problémů a Informace pro hlášení chyby v menu Nápověda. Co přinesla která verze, ukáže Nápověda &gt; Co je nového.</li>
+</ul>
+
+<h2>Pokud máte 5.2.0</h2>
+<ul>
+  <li>Převod nastavení funguje i z verze 5.2. Vybraná mapa OpenStreetMap, ortofoto nebo topografická mapa ČÚZK zůstane; mapa, kterou verze 6 nemá, se nahradí výchozí.</li>
+  <li>Mapové zdroje ze souboru JSON verze 5.2 verze 6 nečte. Vlastní mapy se zadávají soubory <code>.mapa</code> (viz Uživatelské mapy výše), každou mapu je potřeba zapsat do vlastního souboru, a to jen mapy, jejichž podmínky použití to dovolují.</li>
+  <li>Verze 6 nepotřebuje instalovat Javu: zip pro Windows a dmg pro macOS ji mají přibalenou, samotný <code>geokuk.jar</code> potřebuje Javu 21 a novější.</li>
+</ul>
+
+<h2>Kde pomoci</h2>
+<p>Chyby a nápady jsou vítané na <a href="https://github.com/geokuk-community/geokuk/issues">GitHubu</a>. Návod k programu je na <a href="https://github.com/geokuk-community/geokuk/wiki">wiki</a>.</p>
+
+<div class="stahnout">
+  <p>Verze 6 se instaluje do vlastní složky a verzi 5 nepřepíše.</p>
+  <a class="tlacitko" href="./#stazeni">Stáhnout GeoKuk 6</a>
+</div>
+</main>
+
+<footer>
+  <div class="obal">
+    GeoKuk · <a href="./">geokuk.cz</a> · <a href="https://github.com/geokuk-community/geokuk">github.com/geokuk-community/geokuk</a>
+  </div>
+</footer>
+
+</body>
+</html>
